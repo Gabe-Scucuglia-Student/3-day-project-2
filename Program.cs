@@ -2,6 +2,7 @@
     {
         int playerHealth = 10;
         int alanHealth = 10;
+        bool isGameOver = false;
 
         while (playerHealth > 0 && alanHealth > 0)
         {
@@ -23,6 +24,16 @@
                 Console.WriteLine("Miss! You lose 1 Health");
                 playerHealth--; 
             }
+        if (playerHealth <= 0)
+        {
+            Console.WriteLine("You have been defeated by Alan!");
+            bool isGameOver = true;
+        }
+        else if (alanHealth <= 0)
+        {
+            Console.WriteLine("Congratulations! You have defeated Alan!");
+            bool isGameOver = true;
+        }
     }
 
 Health();
