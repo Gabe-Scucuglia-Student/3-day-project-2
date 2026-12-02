@@ -13,7 +13,7 @@
             }
             else if ((playerChoice == "1" && alanChoice == "3") ||
                      (playerChoice == "2" && alanChoice == "1") ||
-                     (playerChoice == "3" && alanChoice == "1"))
+                     (playerChoice == "3" && alanChoice == "2"))
             {
                 Console.WriteLine("Hit! Alan loses 1 health");
                 alanHealth--; 
