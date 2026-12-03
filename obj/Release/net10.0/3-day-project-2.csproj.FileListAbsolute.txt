@@ -1,5 +1,15 @@
+/workspaces/3-day-project-2/bin/Release/net10.0/3-day-project-2
+/workspaces/3-day-project-2/bin/Release/net10.0/3-day-project-2.deps.json
+/workspaces/3-day-project-2/bin/Release/net10.0/3-day-project-2.runtimeconfig.json
+/workspaces/3-day-project-2/bin/Release/net10.0/3-day-project-2.dll
+/workspaces/3-day-project-2/bin/Release/net10.0/3-day-project-2.pdb
 /workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.GeneratedMSBuildEditorConfig.editorconfig
 /workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.AssemblyInfoInputs.cache
 /workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.AssemblyInfo.cs
 /workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.csproj.CoreCompileInputs.cache
 /workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.sourcelink.json
+/workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.dll
+/workspaces/3-day-project-2/obj/Release/net10.0/refint/3-day-project-2.dll
+/workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.pdb
+/workspaces/3-day-project-2/obj/Release/net10.0/3-day-project-2.genruntimeconfig.cache
+/workspaces/3-day-project-2/obj/Release/net10.0/ref/3-day-project-2.dll
