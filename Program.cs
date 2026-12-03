@@ -87,7 +87,7 @@ namespace _3_day_project_2
             // COUNTDOWN
             // =========================
 
-            for (int i = 5; i >= 0; i--)
+            for (int i = 3; i >= 1; i--)
             {
                 Console.WriteLine(i);
                 Thread.Sleep(1000);
@@ -191,6 +191,7 @@ namespace _3_day_project_2
                     Console.WriteLine("==============================");
                     Console.WriteLine("       TUNG ENDING");
                     Console.WriteLine("==============================");
+                    Console.ResetColor();
 
                     Console.WriteLine();
                     Console.WriteLine("You entered the forbidden number.");
@@ -198,6 +199,7 @@ namespace _3_day_project_2
                     Console.WriteLine("417 has activated the ultimate technique. 🤓☝️");
                     Console.WriteLine("Alan has been instantly defeated.");
                     Console.WriteLine();
+                    Console.ForegroundColor = ConsoleColor.DarkGreen;
                     Console.WriteLine("YOU WIN!");
                     Console.WriteLine();
                     Console.ResetColor();
