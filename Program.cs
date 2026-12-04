@@ -328,10 +328,15 @@ namespace _3_day_project_2
     }
 }
 
-//Info on new variables
-//--------------------------
-//DrawScreen(): the Alan title and both health bars were written out twice (menu screen and fight screen), so now both screens call this one method.
+//Info on new variables we learnt
+//------------------------------------------------------------------------------------------------------------
 
-//Box() and Color(): these replace every ForegroundColor / WriteLine / ResetColor set. Box() draws the ==== boxes.
+// DrawScreen(): clears the screen and shows Alan's title plus both health bars, so the menu and fight screens can share one method.
 
-//Say(): this prints lines with a blank line between them. It replaces all the WriteLine();
+// Box() and Color(): Color() prints a line in a color and resets it, and Box() uses it to draw text between two ==== lines.
+
+// Say(): prints each line you give it with a blank line after it, replacing the repeated WriteLine(); pairs.
+
+// ShowMove(): prints a move's colored [NAME] label and one random quote from its list, so Jab(), Block(), and UpperCut() only need to hold their quotes.
+
+// Story: the lines sit in one list, and a single foreach loop waits, clears the screen, and prints each one.
