@@ -1,339 +1,201 @@
 ﻿using System;
 using System.Threading;
-
+ 
 namespace _3_day_project_2
 {
     internal class Program
     {
         static Random random = new Random();
-
+ 
         static void Main(string[] args)
         {
             Console.Clear();
-
+ 
             // =========================
             // STORY
             // =========================
-
+ 
             Console.WriteLine("Whats your name?");
             string Name = Console.ReadLine() ?? "";
-
-            // =========================
-            // FORBIDDEN NAMES
-            // =========================
-
+ 
+            // Forbidden names
             if (Name.ToLower() == "reid" || Name.ToLower() == "santiago")
             {
                 Console.Clear();
-                Console.WriteLine("YOU LOSE!");
-                Console.WriteLine();
-                Console.WriteLine("You entered a forbidden name. 🤓☝️");
-                Console.WriteLine("Alan has detected your suspicious activities.");
-                Console.WriteLine();
+                Say("YOU LOSE!");
+                Say("You entered a forbidden name. 🤓☝️", "Alan has detected your suspicious activities.");
                 Console.WriteLine("Alan: Press Enter to get fumbled, nerd 🤓...");
                 Console.ReadLine();
                 return;
             }
-
+ 
+            string[] story =
+            {
+                $"{Name} you go outside to walk and meet a 7ft tall, 5 year old Alan",
+                "Alan lowkey stares at you intensely",
+                "Alan: yo, you think tung tung tung sahur is actually tiki tiki tuff?",
+                $"{Name}: Nah, hes lowkey not tikiest of the phonk",
+                "Alan: BOI WHAT DID U SAY!?",
+                $"{Name}: I SAID WHAT I SAID U LIL YARA YARA",
+                "Alan: BOI IMMA CLOCK YOUR AHHHH",
+                "Alan slowly takes his backpack off and rolls up his sleeves",
+                "Alan: Get ready to fight U beta boi"
+            };
+ 
+            foreach (string line in story)
+            {
+                Thread.Sleep(3000);
+                Console.Clear();
+                Console.WriteLine(line);
+            }
+ 
             Thread.Sleep(3000);
             Console.Clear();
-
-            Console.WriteLine($"{Name} you go outside to walk and meet a 7ft tall, 5 year old Alan");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan lowkey stares at you intensely");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan: yo, you think tung tung tung sahur is actually tiki tiki tuff?");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine($"{Name}: Nah, hes lowkey not tikiest of the phonk");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan: BOI WHAT DID U SAY!?");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine($"{Name}: I SAID WHAT I SAID U LIL YARA YARA");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan: BOI IMMA CLOCK YOUR AHHHH");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan slowly takes his backpack off and rolls up his sleeves");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            Console.WriteLine("Alan: Get ready to fight U beta boi");
-
-            Thread.Sleep(3000);
-            Console.Clear();
-
-            // =========================
-            // COUNTDOWN
-            // =========================
-
+ 
+            // Countdown
             for (int i = 3; i >= 1; i--)
             {
                 Console.WriteLine(i);
                 Thread.Sleep(1000);
             }
-
+ 
             Console.WriteLine("FIGHT!");
             Thread.Sleep(1000);
-
-            // Start the fight
+ 
             Health();
         }
-
+ 
+        // =========================
+        // HELPERS
+        // =========================
+ 
+        // Writes a line in a color
+        static void Color(string text, ConsoleColor color)
+        {
+            Console.ForegroundColor = color;
+            Console.WriteLine(text);
+            Console.ResetColor();
+        }
+ 
+        // Writes a colored box with text in the middle
+        static void Box(string text, ConsoleColor color)
+        {
+            Color("==============================", color);
+            Color(text, color);
+            Color("==============================", color);
+            Console.WriteLine();
+        }
+ 
+        // Writes lines with a blank line between each one
+        static void Say(params string[] lines)
+        {
+            foreach (string line in lines)
+            {
+                Console.WriteLine(line);
+                Console.WriteLine();
+            }
+        }
+ 
+        // Clears the screen and shows Alan's title + both health bars
+        static void DrawScreen(int playerHealth, int alanHealth)
+        {
+            Console.Clear();
+            Box("        BIG BOY ALAN", ConsoleColor.Gray);
+            Box($"   Player Health: {playerHealth}", ConsoleColor.Green);
+            Box($"   Alan Health:   {alanHealth}", ConsoleColor.Red);
+        }
+ 
+        // Prints a move's name and a random quote
+        static void ShowMove(string name, ConsoleColor color, string[] quotes)
+        {
+            Color($"[{name}]", color);
+            Console.WriteLine(quotes[random.Next(quotes.Length)]);
+        }
+ 
         // =========================
         // HEALTH / FIGHT SYSTEM
         // =========================
-
+ 
         static void Health()
         {
             int playerHealth = 10;
             int alanHealth = 10;
-
+ 
             while (playerHealth > 0 && alanHealth > 0)
             {
-                Console.Clear();
-
-                // =========================
-                // ALAN TITLE
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Gray;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine("        BIG BOY ALAN");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // PLAYER HEALTH
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Green;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine($"   Player Health: {playerHealth}");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // ALAN HEALTH
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Red;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine($"   Alan Health:   {alanHealth}");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // PLAYER MENU
-                // =========================
-
+                DrawScreen(playerHealth, alanHealth);
+ 
+                // Player menu
                 Console.WriteLine("-- Choose an action --");
-
-                Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine("1. Jab");
-                Console.ResetColor();
-
-                Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("2. Block");
-                Console.ResetColor();
-
-                Console.ForegroundColor = ConsoleColor.Magenta;
-                Console.WriteLine("3. Uppercut");
-                Console.ResetColor();
-
+                Color("1. Jab", ConsoleColor.Yellow);
+                Color("2. Block", ConsoleColor.Cyan);
+                Color("3. Uppercut", ConsoleColor.Magenta);
+ 
                 Console.ForegroundColor = ConsoleColor.Blue;
                 Console.Write("Choice: ");
                 Console.ResetColor();
-
+ 
                 string action = Console.ReadLine() ?? "";
-
-                // =========================
-                // SECRET 417 WIN
-                // =========================
-
+ 
+                // Secret 417 win
                 if (action == "417")
                 {
                     Console.Clear();
-
-                    Console.ForegroundColor = ConsoleColor.DarkGreen;
-                    Console.WriteLine("==============================");
-                    Console.WriteLine("       TUNG ENDING");
-                    Console.WriteLine("==============================");
-                    Console.ResetColor();
-
+                    Color("==============================", ConsoleColor.DarkGreen);
+                    Color("       TUNG ENDING", ConsoleColor.DarkGreen);
+                    Color("==============================", ConsoleColor.DarkGreen);
                     Console.WriteLine();
-                    Console.WriteLine("You entered the forbidden number.");
+                    Say("You entered the forbidden number.",
+                        "417 has activated the ultimate technique. 🤓☝️",
+                        "Alan has been instantly defeated.");
+                    Color("YOU WIN!", ConsoleColor.DarkGreen);
                     Console.WriteLine();
-                    Console.WriteLine("417 has activated the ultimate technique. 🤓☝️");
-                    Console.WriteLine("Alan has been instantly defeated.");
-                    Console.WriteLine();
-                    Console.ForegroundColor = ConsoleColor.DarkGreen;
-                    Console.WriteLine("YOU WIN!");
-                    Console.WriteLine();
-                    Console.ResetColor();
                     Console.WriteLine("Press Enter to exit...");
-
                     Console.ReadLine();
                     return;
                 }
-
+ 
+                // Check valid choice
                 int playerChoice;
-
-                // =========================
-                // CHECK VALID CHOICE
-                // =========================
-
-                if (!int.TryParse(action, out playerChoice) ||
-                    playerChoice < 1 ||
-                    playerChoice > 3)
+ 
+                if (!int.TryParse(action, out playerChoice) || playerChoice < 1 || playerChoice > 3)
                 {
                     Console.WriteLine();
                     Console.WriteLine("Invalid choice!");
                     Thread.Sleep(1500);
                     continue;
                 }
-
-                // =========================
-                // ALAN RANDOM ACTION
-                // =========================
-
+ 
+                // Alan random action
                 int alanChoice = random.Next(1, 4);
-
-                Console.Clear();
-
-                // =========================
-                // ALAN TITLE
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Gray;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine("        BIG BOY ALAN");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // PLAYER HEALTH
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Green;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine($"   Player Health: {playerHealth}");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // ALAN HEALTH
-                // =========================
-
-                Console.ForegroundColor = ConsoleColor.Red;
-
-                Console.WriteLine("==============================");
-                Console.WriteLine($"   Alan Health:   {alanHealth}");
-                Console.WriteLine("==============================");
-
-                Console.ResetColor();
-
-                Console.WriteLine();
-
-                // =========================
-                // PLAYER ACTION
-                // =========================
-
-                if (playerChoice == 1)
-                {
-                    Jab();
-                }
-                else if (playerChoice == 2)
-                {
-                    Block();
-                }
-                else if (playerChoice == 3)
-                {
-                    UpperCut();
-                }
-
+ 
+                DrawScreen(playerHealth, alanHealth);
+ 
+                // Player action
+                if (playerChoice == 1) Jab();
+                else if (playerChoice == 2) Block();
+                else UpperCut();
+ 
                 Thread.Sleep(1000);
-
-                // =========================
-                // ALAN ACTION
-                // =========================
-
+ 
+                // Alan action
                 Console.WriteLine();
-
-                if (alanChoice == 1)
-                {
-                    Console.WriteLine("Alan throws a JAB!");
-                }
-                else if (alanChoice == 2)
-                {
-                    Console.WriteLine("Alan raises his guard and BLOCKS!");
-                }
-                else
-                {
-                    Console.WriteLine("Alan winds up an UPPERCUT!");
-                }
-
+ 
+                if (alanChoice == 1) Console.WriteLine("Alan throws a JAB!");
+                else if (alanChoice == 2) Console.WriteLine("Alan raises his guard and BLOCKS!");
+                else Console.WriteLine("Alan winds up an UPPERCUT!");
+ 
                 Thread.Sleep(1000);
-
-                // =========================
-                // COMBAT RESULT
-                // =========================
-
+ 
+                // Combat result
                 Console.WriteLine();
-
-                // ==========================================
-                // JAB VS UPPERCUT
-                // BOTH TAKE DAMAGE
-                // ==========================================
-
-                if (
-                    (playerChoice == 1 && alanChoice == 3) ||
-                    (playerChoice == 3 && alanChoice == 1)
-                )
+ 
+                // Jab vs Uppercut: both take damage
+                if ((playerChoice == 1 && alanChoice == 3) || (playerChoice == 3 && alanChoice == 1))
                 {
                     playerHealth--;
                     alanHealth--;
-
+ 
                     string[] tradeQuotes =
                     {
                         "JAB VS UPPERCUT! BOTH ATTACKS CONNECT! 🤓☝️",
@@ -347,188 +209,81 @@ namespace _3_day_project_2
                         "Erm actually 🤓☝️, this is called a mutual skill issue.",
                         "You both chose violence instead of common sense. 🤓☝️"
                     };
-
-                    int tradeIndex = random.Next(tradeQuotes.Length);
-
-                    Console.WriteLine(tradeQuotes[tradeIndex]);
-
-                    Console.WriteLine();
-
+ 
+                    Say(tradeQuotes[random.Next(tradeQuotes.Length)]);
                     Console.WriteLine("You lose 1 health!");
                     Console.WriteLine("Alan loses 1 health!");
                 }
-
-                // ==========================================
-                // SAME MOVE = TIE
-                // ==========================================
-
+ 
+                // Same move = tie
                 else if (playerChoice == alanChoice)
                 {
                     if (playerChoice == 1)
-                    {
-                        Console.WriteLine("Your jabs collide. 🤓☝️");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("Erm actually, two jabs cannot defeat each other.");
-                    }
+                        Say("Your jabs collide. 🤓☝️", "Erm actually, two jabs cannot defeat each other.");
                     else if (playerChoice == 2)
-                    {
-                        Console.WriteLine("You both block each other. 🤓☝️");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("Erm actually, neither of you accomplished anything.");
-                    }
+                        Say("You both block each other. 🤓☝️", "Erm actually, neither of you accomplished anything.");
                     else
-                    {
-                        Console.WriteLine("You both throw uppercuts and somehow miss each other. 🤓☝️");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("Erm actually, that was incredibly inefficient.");
-                    }
+                        Say("You both throw uppercuts and somehow miss each other. 🤓☝️", "Erm actually, that was incredibly inefficient.");
                 }
-
-                // ==========================================
-                // PLAYER WINS
-                // ==========================================
-
-                else if (
-                    (playerChoice == 2 && alanChoice == 1) ||
-                    (playerChoice == 3 && alanChoice == 2)
-                )
+ 
+                // Player wins
+                else if ((playerChoice == 2 && alanChoice == 1) || (playerChoice == 3 && alanChoice == 2))
                 {
                     alanHealth--;
-
-                    if (playerChoice == 2 && alanChoice == 1)
-                    {
-                        Console.WriteLine("You BLOCK Alan's JAB!");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine(
-                            "Erm actually 🤓☝️, Alan just punched your scientifically advanced arms."
-                        );
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("Alan loses 1 health from the counterattack!");
-                    }
-                    else if (playerChoice == 3 && alanChoice == 2)
-                    {
-                        Console.WriteLine("Your UPPERCUT breaks through Alan's BLOCK!");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine(
-                            "Erm actually 🤓☝️, his defense has been scientifically disproven."
-                        );
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("Alan loses 1 health!");
-                    }
+ 
+                    if (playerChoice == 2)
+                        Say("You BLOCK Alan's JAB!",
+                            "Erm actually 🤓☝️, Alan just punched your scientifically advanced arms.",
+                            "Alan loses 1 health from the counterattack!");
+                    else
+                        Say("Your UPPERCUT breaks through Alan's BLOCK!",
+                            "Erm actually 🤓☝️, his defense has been scientifically disproven.",
+                            "Alan loses 1 health!");
                 }
-
-                // ==========================================
-                // ALAN WINS
-                // ==========================================
-
+ 
+                // Alan wins
                 else
                 {
                     playerHealth--;
-
-                    if (playerChoice == 1 && alanChoice == 2)
-                    {
-                        Console.WriteLine("Alan BLOCKS your JAB!");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine(
-                            "Erm actually 🤓☝️, your fist has been denied."
-                        );
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("You lose 1 health!");
-                    }
-                    else if (playerChoice == 2 && alanChoice == 3)
-                    {
-                        Console.WriteLine("Alan's UPPERCUT gets through your BLOCK!");
-
-                        Console.WriteLine();
-
-                        Console.WriteLine(
-                            "Erm actually 🤓☝️, you blocked the wrong direction."
-                        );
-
-                        Console.WriteLine();
-
-                        Console.WriteLine("You lose 1 health!");
-                    }
+ 
+                    if (playerChoice == 1)
+                        Say("Alan BLOCKS your JAB!",
+                            "Erm actually 🤓☝️, your fist has been denied.",
+                            "You lose 1 health!");
+                    else
+                        Say("Alan's UPPERCUT gets through your BLOCK!",
+                            "Erm actually 🤓☝️, you blocked the wrong direction.",
+                            "You lose 1 health!");
                 }
-
-                // ==========================================
-                // KEEP RESULT ON SCREEN
-                // ==========================================
-
+ 
+                // Keep result on screen
                 Thread.Sleep(3000);
             }
-
+ 
             // =========================
             // GAME OVER
             // =========================
-
+ 
             Console.Clear();
-
+ 
             if (playerHealth <= 0 && alanHealth <= 0)
-            {
-                Console.WriteLine("You and Alan have both been defeated!");
-
-                Console.WriteLine();
-
-                Console.WriteLine(
-                    "Erm actually 🤓☝️, that's called a mutual skill issue."
-                );
-            }
+                Say("You and Alan have both been defeated!", "Erm actually 🤓☝️, that's called a mutual skill issue.");
             else if (playerHealth <= 0)
-            {
-                Console.WriteLine("You have been defeated by Alan!");
-
-                Console.WriteLine();
-
-                Console.WriteLine(
-                    "Alan stands victorious. 🤓☝️"
-                );
-            }
-            else if (alanHealth <= 0)
-            {
-                Console.WriteLine("Congratulations! You have defeated Alan!");
-
-                Console.WriteLine();
-
-                Console.WriteLine(
-                    "Alan has been scientifically humbled. 🤓☝️"
-                );
-            }
-
-            Console.WriteLine();
+                Say("You have been defeated by Alan!", "Alan stands victorious. 🤓☝️");
+            else
+                Say("Congratulations! You have defeated Alan!", "Alan has been scientifically humbled. 🤓☝️");
+ 
             Console.WriteLine("Press Enter to exit...");
             Console.ReadLine();
         }
-
+ 
         // =========================
-        // JAB
+        // MOVES
         // =========================
-
+ 
         static void Jab()
         {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("[JAB]");
-            Console.ResetColor();
-
-            string[] quotes1 =
+            ShowMove("JAB", ConsoleColor.Yellow, new string[]
             {
                 "You throw a quick jab! 🤓☝️",
                 "Erm actually 🤓☝️, you have selected the scientifically efficient punch.",
@@ -538,24 +293,12 @@ namespace _3_day_project_2
                 "You jab with the precision of a nerd correcting someone's grammar. 🤓☝️",
                 "Your jab has been deployed. Please remain calm. 🤓☝️",
                 "You throw a jab with absolutely unnecessary confidence. 🤓☝️"
-            };
-
-            int index = random.Next(quotes1.Length);
-
-            Console.WriteLine(quotes1[index]);
+            });
         }
-
-        // =========================
-        // BLOCK
-        // =========================
-
+ 
         static void Block()
         {
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("[BLOCK]");
-            Console.ResetColor();
-
-            string[] quotes2 =
+            ShowMove("BLOCK", ConsoleColor.Cyan, new string[]
             {
                 "You raise your guard! 🤓☝️",
                 "Erm actually 🤓☝️, I have decided that getting punched is not optimal.",
@@ -565,24 +308,12 @@ namespace _3_day_project_2
                 "You raise your guard with scientifically calculated precision. 🤓☝️",
                 "Your defense has been deployed. 🤓☝️",
                 "You have equipped the legendary item: YOUR ARMS. 🤓☝️"
-            };
-
-            int index = random.Next(quotes2.Length);
-
-            Console.WriteLine(quotes2[index]);
+            });
         }
-
-        // =========================
-        // UPPERCUT
-        // =========================
-
+ 
         static void UpperCut()
         {
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine("[UPPERCUT]");
-            Console.ResetColor();
-
-            string[] quotes3 =
+            ShowMove("UPPERCUT", ConsoleColor.Magenta, new string[]
             {
                 "You throw an UPPERCUT! 🤓☝️",
                 "Erm actually 🤓☝️, that uppercut was calculated to hit the chin.",
@@ -592,11 +323,15 @@ namespace _3_day_project_2
                 "The uppercut has been scientifically approved. 🤓☝️",
                 "You deliver the forbidden vertical punch. 🤓☝️",
                 "Your uppercut has entered the Alan detection zone. 🤓☝️"
-            };
-
-            int index = random.Next(quotes3.Length);
-
-            Console.WriteLine(quotes3[index]);
+            });
         }
     }
 }
+
+//Info on new variables
+//--------------------------
+//DrawScreen(): the Alan title and both health bars were written out twice (menu screen and fight screen), so now both screens call this one method.
+
+//Box() and Color(): these replace every ForegroundColor / WriteLine / ResetColor set. Box() draws the ==== boxes.
+
+//Say(): this prints lines with a blank line between them. It replaces all the WriteLine();
