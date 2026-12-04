@@ -329,6 +329,7 @@ namespace _3_day_project_2
 }
 
 //Info on new variables we learnt
+
 //------------------------------------------------------------------------------------------------------------
 
 // DrawScreen(): clears the screen and shows Alan's title plus both health bars, so the menu and fight screens can share one method.
