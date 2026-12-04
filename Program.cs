@@ -44,7 +44,7 @@ namespace _3_day_project_2
  
             foreach (string line in story)
             {
-                Thread.Sleep(3000);
+                Thread.Sleep(5000);
                 Console.Clear();
                 Console.WriteLine(line);
             }
